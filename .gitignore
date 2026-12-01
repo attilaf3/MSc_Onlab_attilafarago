@@ -40,3 +40,6 @@ codegen/
 
 # CSV
 *.csv
+
+# txt
+*.txt
