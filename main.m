@@ -8,8 +8,8 @@ clearvars
 
 
 % Csomópontok
-node_name = ["N1"; "N2"; "N3"; "N4"; "N5"; "N6"; "N7"; 
-    "N8"; "N9"; "N10"; "N11"; "N12"; "N13"; "N14"; "N15"];
+node_name = ["A1"; "A2"; "B1"; "B2"; "A3"; "B3"; "B4"; 
+    "C1"; "C2"; "C3"; "C4"; "D1"; "D2"; "D3"; "D4"];
 
 % lsqlin előtti
 % node_ref_exp = [114.6666; 55.2255;-61.7903; -42.5794; 156.4802; -61.8938; -95.6438; 
@@ -36,11 +36,11 @@ edge_km = [150; 125; 175; 160; 100; 170; 140; 115; 145; 210; 180;
 
 edge_ohm = 0.3 * edge_km;
 
-edge_s = ["N1"; "N2"; "N3"; "N4"; "N6"; "N3"; "N3"; "N2"; "N5"; "N1"; "N8";
-    "N8"; "N9"; "N10"; "N11"; "N10"; "N9"; "N13"; "N6"; "N7"; "N14"; "N12"];
+edge_s = ["A1"; "A2"; "B1"; "B2"; "B3"; "B1"; "B1"; "A2"; "A3"; "A1"; "C1";
+    "C1"; "C2"; "C3"; "C4"; "C3"; "C2"; "D2"; "B3"; "B4"; "D3"; "D1"];
 
-edge_t = ["N2"; "N3"; "N4"; "N7"; "N7"; "N6"; "N5"; "N5"; "N9"; "N8"; "N9";
-    "N11"; "N10"; "N11"; "N12"; "N12"; "N13"; "N12"; "N13"; "N14"; "N15"; "N15"];
+edge_t = ["A2"; "B1"; "B2"; "B4"; "B4"; "B3"; "A3"; "A3"; "C2"; "C1"; "C2";
+    "C4"; "C3"; "C4"; "D1"; "D1"; "D2"; "D1"; "D2"; "D3"; "D4"; "D4"];
 
 Edge_table = table([edge_s edge_t], edge_name, edge_ohm, ...
     'VariableNames',{'EndNodes', 'Name','Resistance'})
@@ -52,7 +52,7 @@ G = digraph(Edge_table,Node_table);
 % G.Edges(loc,:);
 p = plotgraph(G,G.Nodes.Name, G.Edges.Name);
 
-slack = "N10";
+slack = "C3";
 zones = unique(G.Nodes.Zone);
 % GSK
 gsk = zeros(height(G.Nodes), numel(zones));

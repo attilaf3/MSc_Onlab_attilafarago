@@ -37,3 +37,6 @@ codegen/
 
 # Live Scripts
 *.mlx
+
+# CSV
+*.csv

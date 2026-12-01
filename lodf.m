@@ -10,7 +10,7 @@ function [lodf] = lodf(n2sPTDF, slack, G, Edge_table)
     [~,node_s_id] = ismember(end_nodes(:,1), G.Nodes.Name);
     [~,node_t_id] = ismember(end_nodes(:,2), G.Nodes.Name);
 
-    for outage = 1:width(lodf);
+    for outage = 1:width(lodf)
         i = node_s_id(outage);
         j = node_t_id(outage);
 
