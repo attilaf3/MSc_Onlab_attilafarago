@@ -32,8 +32,9 @@ function [node_ref_exp_new] = new_node_exp_finder(cbco_table, ...
 
     % n-1 esetben ne alakuljon ki (fmax-frm)-nél nagyobb áramlás egyik vezetéken
     % sem (amr viszont megengedett)
-    % Fref <= Fmax-FRM
-    % n2sPTDF * x <= Fmax -FRM
+    % amr 90% alatt legyen!
+    % Fref <= Fmax-FRM =  0.9 * Fmax -> eredetileg is teljesült a 90% a 10%-os FRM miatt
+    % n2sPTDF * x <= Fmax -FRM = 0.9 * Fmax
     % bal oldal
     n2sPTDF_cont;
 
@@ -43,7 +44,7 @@ function [node_ref_exp_new] = new_node_exp_finder(cbco_table, ...
 
     % egyenlőtlenségi korlátok
     A = [n2sPTDF_base - z2sPTDF_base * node2zone; n2sPTDF_cont];
-    b = [Fmax_base - FRM_base - minRAM_base; Fmax_cont - FRM_cont];
+    b = [Fmax_base - FRM_base - minRAM_base; 0.9*Fmax_cont];
     
     % egyenlőség
     Aeq = ones(1, height(node_ref_exp_old));
