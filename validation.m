@@ -51,31 +51,24 @@ function [critical_cbco_table, mop] = validation(presolved_cbco_table, critical_
           
 
         % F(mop, cbco) = F0(cbco) + PTDF(cbco)*NP(mop,cbco)
+        F_mop = critical_cbco_table.F0(row) - fval;
         % RAM0(cbco) = Fmax - FRM - F0(cbco)
         % overload(cbco) = F(mop, cbco) - (Fmax - FRM)
         % overload(cbco) = PTDF(cbco)*NP(mop,cbco) - RAM0(cbco)
-        overload(end+1,1)= max(0,-fval - critical_cbco_table.RAM0(row));
+        % overload(cbco) = PTDF(cbco)*NP(mop,cbco) + F0(cbco) - Fmax + FRM
+        % overload(cbco) = F(mop,cbco) - (Fmax - FRM)
+        Fmax = critical_cbco_table.Fmax(row);
+        FRM = critical_cbco_table.FRM(row);
+        
+        overload(end+1,1)= max(0, F_mop - (Fmax - FRM));
         mop(:,row) = x;
     end
 
-    critical_cbco_table.Overload = overload;
-
-    % max_overload = max(overload);
-    % max_overload_id = find(overload == max_overload);
-    
+    critical_cbco_table.Overload_at_MOP = overload;
 
     % redispatch először
 
     % utána IVA
 
-
-    % % kell egy kis érték, különben beragadna a ciklus
-    % if max_overload > 0.001
-    %     cbco_with_iva.IVA(max_overload_id) = cbco_with_iva.IVA(max_overload_id) + max_overload;
-    % else
-    %     break
-    % end
-
-    % end
 
 end

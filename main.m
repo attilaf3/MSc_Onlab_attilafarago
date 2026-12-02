@@ -22,6 +22,10 @@ node_name = ["A1"; "A2"; "B1"; "B2"; "A3"; "B3"; "B4";
 node_ref_exp = [69.1015; 97.9449; -7.6923; -74.9330; 206.7033; -69.3867; -205.0673;
        4.8491; 4.8491; -37.9992; -140.4158; 67.2079; -25.5223; 115.2099; -4.8491];
 
+% iva is legyen
+node_ref_exp = [178.9615; 0; 0; -132.1340; 166.2141; -117.1113; -222.3736;
+    0; 101.4521; 0; 0; 0; -18.7035; 86.0078; -42.3131];
+
 node_zone = ["A";"A";"B";"B";"A";"B";"B";"C";"C";"C";"C";"D";"D";"D";"D"];
 
 Node_table = table(node_name, node_ref_exp, node_zone,'VariableNames',{'Name', 'Reference export', 'Zone'})
@@ -122,18 +126,19 @@ frm = 0.1 * f_max;
 presolved_CBCO_table = presolve(CBCO_table, zones);
 
 % kritikusnak tűnő cbco-k
-% true: saját logika
+% true: saját logika, csak az amr-esek
 % false: linprog + 80%-os megközelítés
 critical_CBCO_table = critical(CBCO_table, presolved_CBCO_table, zones, true);
 
-% redispatch
-% redispatch_result_table = redispatch(CBCO_table, node_ref_exp, ...
-%     gsk_for_lsqlin, n2sPTDF_cont, n2sPTDF_for_lsqlin, ...
-%     presolved_CBCO_table, zones);
-
-
-% validáció
+% validáció: mop-ok és túlterhelések meghatározása
 % true: R sugarú környezetben
 [critical_CBCO_table_R, mop_R] = validation(presolved_CBCO_table, critical_CBCO_table, zones, true, 150, ref_net_pos);
 % false: teljes presolved domain
 % [critical_CBCO_table, mop] = validation(presolved_CBCO_table, critical_CBCO_table, zones, false, 150, ref_net_pos);
+
+% redispatch
+[dp_table, redispatched_table, lsp_table] = redispatch(CBCO_table, node_ref_exp, ...
+    gsk_for_lsqlin, n2sPTDF_cont, n2sPTDF_for_lsqlin, critical_CBCO_table_R, ...
+    zones, ref_net_pos, mop_R, presolved_CBCO_table, 150);
+
+% iva
