@@ -1,7 +1,5 @@
-function [cbco_with_iva, mop] = validation(presolved_cbco_table, stbc_cbco_table, zones, local, radius, ref_net_pos)
+function [critical_cbco_table, mop] = validation(presolved_cbco_table, critical_cbco_table, zones, local, radius, ref_net_pos)
 
-    cbco_with_iva = presolved_cbco_table;
-    iva = zeros(height(cbco_with_iva),1);
     % f0 = fref-z2sPTDF*NP
     % adott NP-kre:
     % f = f0 + z2sptdf*np
@@ -10,16 +8,14 @@ function [cbco_with_iva, mop] = validation(presolved_cbco_table, stbc_cbco_table
     % betartva a korlátokat (presolved)
     % majd pedig a túlterhelést nézzük meg, és a legnagyobbat összevetjük a
     % RAM0-val
-
-    overload = zeros(height(stbc_cbco_table),1);
-    cbco_with_iva.IVA = iva;
+    
+    mop = [];
+    overload = [];
     % presolved
-    A = table2array(cbco_with_iva(:,3:6));
+    A = table2array(presolved_cbco_table(:,3:6));
 
     Aeq = ones(1,numel(zones));
     beq = 0;
-
-    mop = [];
 
     if local
         % másodrendű kúpfeltétel
@@ -37,28 +33,33 @@ function [cbco_with_iva, mop] = validation(presolved_cbco_table, stbc_cbco_table
         options = optimoptions('linprog', 'Display','none');
     end
 
-    % while true  
         
     % jobb oldal
-    % ram0 + amr - iva = ram - iva
-    b = cbco_with_iva.RAM - cbco_with_iva.IVA;
+    b = presolved_cbco_table.RAM;
 
-    for row=1:height(stbc_cbco_table)
+    for row=1:height(critical_cbco_table)
         
         % sort választunk ki, de oszlopvektorként kell szorozni x-el
-        % nem a presolved, hanem az stbc
-        f = table2array(stbc_cbco_table(row,3:6))';
+        % nem a presolved, hanem a critical
+        f = table2array(critical_cbco_table(row,3:6))';
 
         if local
-            [x,fval,~] = coneprog(-f,soc,A,b,Aeq,beq,[],[],options);
+            [x, fval,~] = coneprog(-f,soc,A,b,Aeq,beq,[],[],options);
         else
             [x, fval, ~] = linprog(-f, A, b, Aeq, beq, [], [], options);
         end
           
-        overload(row) = -fval - stbc_cbco_table.RAM0(row);
+
+        % F(mop, cbco) = F0(cbco) + PTDF(cbco)*NP(mop,cbco)
+        % RAM0(cbco) = Fmax - FRM - F0(cbco)
+        % overload(cbco) = F(mop, cbco) - (Fmax - FRM)
+        % overload(cbco) = PTDF(cbco)*NP(mop,cbco) - RAM0(cbco)
+        overload(end+1,1)= max(0,-fval - critical_cbco_table.RAM0(row));
         mop(:,row) = x;
     end
-    
+
+    critical_cbco_table.Overload = overload;
+
     % max_overload = max(overload);
     % max_overload_id = find(overload == max_overload);
     

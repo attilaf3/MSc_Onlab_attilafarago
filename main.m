@@ -134,6 +134,6 @@ critical_CBCO_table = critical(CBCO_table, presolved_CBCO_table, zones, true);
 
 % validáció
 % true: R sugarú környezetben
-[CBCO_with_IVA_R, mop_R] = validation(presolved_CBCO_table, critical_CBCO_table, zones, true, 150, ref_net_pos);
+[critical_CBCO_table_R, mop_R] = validation(presolved_CBCO_table, critical_CBCO_table, zones, true, 150, ref_net_pos);
 % false: teljes presolved domain
-[CBCO_with_IVA, mop] = validation(presolved_CBCO_table, critical_CBCO_table, zones, false, 150, ref_net_pos);
+% [critical_CBCO_table, mop] = validation(presolved_CBCO_table, critical_CBCO_table, zones, false, 150, ref_net_pos);
