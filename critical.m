@@ -1,12 +1,12 @@
-function [stbc_cbco_table] = stbc(cbco_table, presolved_cbco_table, zones)
+function [critical_cbco_table] = critical(cbco_table, presolved_cbco_table, ...
+    zones, with_only_amr)
     
-    % seems to be critical
-    % MAVIR-féle metodika
-    % itt nem klaszterezett domain, hanem a teljes, AMR-rel megnövelt
+
+    % kritikusnak tűnő cbco-k kigyűjtése a teljesből   
     % (F0(cbco) + max_flow(cbco))/Fmax > 0.8
     % max_flow(cbco) = max(PTDF*NP)
 
-    stbc_cbco_table = [];
+    critical_cbco_table = [];
     row_to_stbc = [];
 
     % korlátnak elég lehet a presolved (domain ugyanaz)
@@ -34,6 +34,14 @@ function [stbc_cbco_table] = stbc(cbco_table, presolved_cbco_table, zones)
 
     end
 
-    stbc_cbco_table = cbco_table(row_to_stbc,:);  
+    % saját logika (csak amr-es cbco-k kiválasztása a táblázatból)
+    if with_only_amr
+        critical_cbco_table = cbco_table(cbco_table.AMR > 0,:);
+    % 80%-os
+    else
+        critical_cbco_table = cbco_table(row_to_stbc,:);  
+    end
+
+
          
 end

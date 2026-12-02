@@ -121,21 +121,19 @@ frm = 0.1 * f_max;
 % presolve cbco
 presolved_CBCO_table = presolve(CBCO_table, zones);
 
-% seem to be critical cbco
-stbc_CBCO_table = stbc(CBCO_table, presolved_CBCO_table, zones);
-
-% proved to be critical cbco
-% [ptbc_cbco_table, mop] = ptbc(stbc_CBCO_table, presolved_CBCO_table, zones, ref_net_pos, 150);
-
-
-% validáció
-% true: R sugarú környezetben
-[CBCO_with_IVA_R, mop_R] = validation(presolved_CBCO_table, stbc_CBCO_table, zones, true, 150, ref_net_pos);
-% false: teljes presolved domain
-[CBCO_with_IVA, mop] = validation(presolved_CBCO_table, stbc_CBCO_table, zones, false, 150, ref_net_pos);
-
+% kritikusnak tűnő cbco-k
+% true: saját logika
+% false: linprog + 80%-os megközelítés
+critical_CBCO_table = critical(CBCO_table, presolved_CBCO_table, zones, true);
 
 % redispatch
 % redispatch_result_table = redispatch(CBCO_table, node_ref_exp, ...
 %     gsk_for_lsqlin, n2sPTDF_cont, n2sPTDF_for_lsqlin, ...
 %     presolved_CBCO_table, zones);
+
+
+% validáció
+% true: R sugarú környezetben
+[CBCO_with_IVA_R, mop_R] = validation(presolved_CBCO_table, critical_CBCO_table, zones, true, 150, ref_net_pos);
+% false: teljes presolved domain
+[CBCO_with_IVA, mop] = validation(presolved_CBCO_table, critical_CBCO_table, zones, false, 150, ref_net_pos);
