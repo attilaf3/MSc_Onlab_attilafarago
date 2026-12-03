@@ -1,9 +1,9 @@
 function [np_lsp] = lsp(Fmax, presolved_cbco_table, critical_cbco_table, ...
-    row, ref_exp, ref_net_pos, gsk_for_lsqlin, n2sPTDF_full, zones, radius, ...
-    Aeq, beq, lb, ub)
+    row, ref_exp, ref_net_pos, gsk_for_lsqlin, n2sPTDF_full, zones,Aeq, beq, ...
+    lb, ub, np_mop)
 
-    % LSP: lényegében az az NP, amely az adott CBCO-t a lehető legjobban
-    % terheli, és még elérhető elég redispatch potenciál ennek kezelésére
+    % LSP: a MOP-hoz legközelebbi olyan nettópozíció, amely a flow-based domainen
+    % belül helyezkedik el, és amelyhez rendelkezésre áll elegendő redispatch potenciál 
     % domain szempontjából ezen fog átmenni a korlát iva alkalmazás után
     % döntési változók: x = [LSP; delta+; delta-]
 
@@ -41,19 +41,15 @@ function [np_lsp] = lsp(Fmax, presolved_cbco_table, critical_cbco_table, ...
     lb_lsp = [-inf(numel(zones),1); lb];
     ub_lsp = [ inf(numel(zones),1); ub];
 
-    % célfüggvény: adott CBCO áramlásának maximalizálása
-    % maxflow = z2sPTDF * NP
-    f = [-table2array(critical_cbco_table(row,3:6))'; zeros(2*height(ref_exp),1)];
-
-    % mop-nál is benne volt (biztos, ami biztos alapon)
-    A_soc = [eye(numel(zones)), zeros(numel(zones),2*height(ref_exp))];
-    b_soc = ref_net_pos;
-    d_soc = zeros(numel(zones)+2*height(ref_exp),1);
-    gamma = -radius;
-    soc = secondordercone(A_soc,b_soc,d_soc,gamma);
-
-    options = optimoptions("coneprog","Display","none");
-    [x, ~, ~] = coneprog(f,soc,A_lsp,b_lsp, Aeq_lsp,beq_lsp,lb_lsp,ub_lsp,options);
+    % Célfüggvény: az LSP és a MOP közötti
+    % mop és lsp közötti távolság minimalizálása
+    
+    C = [eye(numel(zones)), zeros(numel(zones),2*height(ref_exp))];
+    d = np_mop;
+    
+    options = optimoptions("lsqlin","Display","none");
+    
+    [x, ~, ~, ~] = lsqlin(C, d, A_lsp, b_lsp, Aeq_lsp, beq_lsp, lb_lsp, ub_lsp, [], options);
 
     % LSP-hez tartozó nettó pozíció
     np_lsp = x(1:numel(zones));

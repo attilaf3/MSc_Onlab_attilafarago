@@ -101,8 +101,8 @@ function [dp_table, redispatched_table, lsp_table] = redispatch(cbco_table, ref_
                 redispatched_case1(:,row) = node_exp_mop(:,row) + dp_case1(:,row);
             else
                lsp_case1(:,row) = lsp(Fmax, presolved_cbco_table, critical_cbco_table, ...
-               row, ref_exp, ref_net_pos, gsk_for_lsqlin, n2sPTDF_full, zones, radius, ...
-               Aeq, beq, lb_case1, ub_case1);
+               row, ref_exp, ref_net_pos, gsk_for_lsqlin, n2sPTDF_full, zones, ...
+               Aeq, beq, lb_case1, ub_case1, np_mop(:,row));
             end
 
             % második eset
@@ -113,8 +113,8 @@ function [dp_table, redispatched_table, lsp_table] = redispatch(cbco_table, ref_
                 redispatched_case2(:,row) = node_exp_mop(:,row) + dp_case2(:,row);
             else
                 lsp_case2(:,row) = lsp(Fmax, presolved_cbco_table, critical_cbco_table, ...
-                row, ref_exp, ref_net_pos, gsk_for_lsqlin, n2sPTDF_full, zones, radius, ...
-                Aeq, beq, lb_case2, ub_case2);
+                row, ref_exp, ref_net_pos, gsk_for_lsqlin, n2sPTDF_full, zones, ...
+                Aeq, beq, lb_case2, ub_case2, np_mop(:,row));
             end
 
             % harmadik eset
@@ -125,8 +125,8 @@ function [dp_table, redispatched_table, lsp_table] = redispatch(cbco_table, ref_
                 redispatched_case3(:,row) = node_exp_mop(:,row) + dp_case3(:,row);
             else
                 lsp_case3(:,row) = lsp(Fmax, presolved_cbco_table, critical_cbco_table, ...
-                row, ref_exp, ref_net_pos, gsk_for_lsqlin, n2sPTDF_full, zones, radius, ...
-                Aeq, beq, lb_case3, ub_case3);
+                row, ref_exp, ref_net_pos, gsk_for_lsqlin, n2sPTDF_full, zones, ...
+                Aeq, beq, lb_case3, ub_case3, np_mop(:,row));
             end
 
             % negyedik eset
@@ -137,8 +137,8 @@ function [dp_table, redispatched_table, lsp_table] = redispatch(cbco_table, ref_
                 redispatched_case4(:,row) = node_exp_mop(:,row) + dp_case4(:,row);
             else
                 lsp_case4(:,row) = lsp(Fmax, presolved_cbco_table, critical_cbco_table, ...
-                row, ref_exp, ref_net_pos, gsk_for_lsqlin, n2sPTDF_full, zones, radius, ...
-                Aeq_case4, beq_case4, lb_case4, ub_case4);
+                row, ref_exp, ref_net_pos, gsk_for_lsqlin, n2sPTDF_full, zones, ...
+                Aeq_case4, beq_case4, lb_case4, ub_case4, np_mop(:,row));
             end
 
         end

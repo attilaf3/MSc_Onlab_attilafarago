@@ -1,4 +1,4 @@
-function [presolved_cbco_table] = presolve(cbco_table, zones)
+function [presolved_cbco_table] = presolve_cbco(cbco_table, zones)
 
 % korlátok
 % ezek egyben
