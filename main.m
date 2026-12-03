@@ -142,3 +142,4 @@ critical_CBCO_table = critical(CBCO_table, presolved_CBCO_table, zones, true);
     zones, ref_net_pos, mop_R, presolved_CBCO_table, 150);
 
 % iva
+CBCO_with_iva = iva(CBCO_table, critical_CBCO_table_R, lsp_table);
