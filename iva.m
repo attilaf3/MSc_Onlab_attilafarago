@@ -14,11 +14,11 @@ function [cbco_with_iva] = iva(cbco_table, critical_cbco_table, lsp_table)
     iva_case3 = iva_case1;
     iva_case4 = iva_case1;
 
-    % teljes cbco-hoz viszonyítás, valószínűleg ezután újabb presolve
+    % teljes cbco-hoz viszonyítás, valószínűleg ezután újabb presolve jönne
     cbco_names = cbco_table.CB + "_" + cbco_table.CO;
     critical_cbco_names = critical_cbco_table.CB + "_" + critical_cbco_table.CO;
     
-    [~,id] = ismember(critical_cbco_names, cbco_names);
+    [~,id] = ismember(critical_cbco_table(:,1:10), cbco_table(:,1:10));
 
     for row = 1:height(critical_cbco_table)
 
