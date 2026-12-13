@@ -145,29 +145,27 @@ critical_CBCO_table = critical(CBCO_table, presolved_CBCO_table, zones, true);
 CB = critical_CBCO_table_R.CB(id);
 CO = critical_CBCO_table_R.CO(id);
 node_exp_mop = node_ref_exp + gsk_for_lsqlin * (mop_R(:,id) - ref_net_pos);
-p_mop = plotgraph_cbco(G, Edge_table, node_exp_mop, n2sPTDF_for_lsqlin, ...
-    LODF, f_max, CB, CO, 1, zeros(height(G.Nodes),1));
-
 mop_overload = mop_R(:,critical_CBCO_table_R.Overload_at_MOP > 0);
-P_mop = plotmop(CBCO_table, zones, [1 2], ref_net_pos, 150, mop_overload);
+p_mop = plotmop(CBCO_table, zones, [1 2], ref_net_pos, 150, mop_overload);
+
+
 % redispatch
 [dp_table, redispatched_table, lsp_table] = redispatch(CBCO_table, node_ref_exp, ...
     gsk_for_lsqlin, n2sPTDF_cont, n2sPTDF_for_lsqlin, critical_CBCO_table_R, ...
     zones, ref_net_pos, mop_R, presolved_CBCO_table, 150);
 
-% Redispatch ábrázolása
+
+% redispatch előtti és utáni állapot ábra
 case_id = 2;
 overloaded_id = find(critical_CBCO_table_R.Overload_at_MOP > 0);
 rd_id = find(overloaded_id == id);
 col = (case_id-1) * numel(overloaded_id) + rd_id;
-
-% módosított csomóponti betáplálások
 dp = dp_table{:,col};
 node_exp_rd = redispatched_table{:,col};
 
-% Redispatch előtti és utáni állapot
 plotredispatch(G, Edge_table, node_exp_mop, node_exp_rd, n2sPTDF_for_lsqlin, ...
     LODF, f_max, CB, CO, 1, dp, case_id);
+
 
 % iva
 CBCO_with_iva = iva(CBCO_table, critical_CBCO_table_R, lsp_table);
